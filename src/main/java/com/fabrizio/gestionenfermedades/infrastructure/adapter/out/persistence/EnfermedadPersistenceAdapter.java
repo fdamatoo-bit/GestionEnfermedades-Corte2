@@ -48,7 +48,14 @@ public class EnfermedadPersistenceAdapter implements EnfermedadRepositoryPort {
 
     @Override
     public void eliminarPorId(Long id) {
-        repository.deleteById(id);
+
+        int eliminadas = repository.eliminarDirectoPorId(id);
+
+        if (eliminadas == 0) {
+            throw new IllegalArgumentException(
+                    "No se encontró la enfermedad con id " + id
+            );
+        }
     }
 
     private EnfermedadJpaEntity convertirAEntity(Enfermedad enfermedad) {
